@@ -57,7 +57,7 @@ export async function forward(request, path, { session = true, body = false, tim
     headers.set("content-type", "application/json");
   }
   try {
-    const url = new URL(path, process.env.NUBIRA_API_URL || "http://127.0.0.1:7860");
+    const url = new URL(path, process.env.NUBIRA_API_URL || "http://127.0.0.1:8000");
     const upstream = await fetch(url, {
       method: request.method, headers, body: payload, cache: "no-store",
       redirect: "error", signal: AbortSignal.timeout(timeout),

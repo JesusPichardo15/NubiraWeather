@@ -14,7 +14,14 @@ function makeRequest(origin, body = '{"day":15}') {
 }
 
 test("el proxy de consulta utiliza solo el destino fijo y no reenvía la sesión", async (t) => {
+  const previousApiUrl = process.env.NUBIRA_API_URL;
+  delete process.env.NUBIRA_API_URL;
+  t.after(() => {
+    if (previousApiUrl === undefined) delete process.env.NUBIRA_API_URL;
+    else process.env.NUBIRA_API_URL = previousApiUrl;
+  });
   t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url.origin, "http://127.0.0.1:8000");
     assert.equal(url.pathname, "/clima");
     assert.equal(url.search, "");
     assert.equal(options.headers.get("cookie"), null);
