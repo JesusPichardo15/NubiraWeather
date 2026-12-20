@@ -25,8 +25,6 @@ NUBIRA_API_URL=http://127.0.0.1:8000
 NUBIRA_PUBLIC_URL=http://localhost:3000
 ```
 
-Especifica el `8000` aunque `.env.example` o el valor de respaldo del frontend indiquen el puerto heredado `7860`.
-
 ```sh
 npm ci
 npm run dev
