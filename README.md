@@ -1,34 +1,34 @@
 # NubiraWeather
 
-Frontend en Next.js para evaluar riesgos climatológicos antes de un evento al aire libre. Cualquier persona puede consultar el riesgo; guardar eventos y activar alertas requiere una cuenta con correo verificado.
+Next.js frontend for evaluating climatological risks ahead of an outdoor event. Anyone can run a public risk query; saving events and enabling alerts requires an account with a verified email address.
 
-- **App en producción:** [nubira-weather.vercel.app](https://nubira-weather.vercel.app)
-- **Backend:** [api.nubiraweather.date](https://api.nubiraweather.date), en AWS Lightsail detrás de Caddy · [Repositorio del backend](https://github.com/JorgeLR0610/Nubira-server)
+- **Production app:** [nubira-weather.vercel.app](https://nubira-weather.vercel.app)
+- **Backend:** [api.nubiraweather.date](https://api.nubiraweather.date), hosted on AWS Lightsail behind Caddy · [Backend repository](https://github.com/JorgeLR0610/Nubira-server)
 
-## Capturas
+## Screenshots
 
-| Explorar y seleccionar ubicación | Evaluación de riesgos climáticos |
+| Explore & pick a location | Climatological risk evaluation |
 | :---: | :---: |
-| ![Vista principal con mapa interactivo](docs/screenshots/explore.png) | ![Resultados de evaluación climatológica](docs/screenshots/risk-evaluation.png) |
+| ![Main view with interactive map](docs/screenshots/explore.png) | ![Climatological risk evaluation results](docs/screenshots/risk-evaluation.png) |
 
-| Cuenta y verificación | Mis eventos guardados |
+| Account & verification | Saved events |
 | :---: | :---: |
-| ![Registro e inicio de sesión](docs/screenshots/account.png) | ![Panel de eventos guardados](docs/screenshots/events.png) |
+| ![Account sign-up and sign-in](docs/screenshots/account.png) | ![Saved events dashboard](docs/screenshots/events.png) |
 
-## Producción en Vercel
+## Production on Vercel
 
-Las rutas `/api/*` de Next.js llaman a FastAPI desde el servidor. El navegador usa el mismo origen que el frontend y no llama directamente a Lightsail. Configura estas variables del lado servidor en Vercel:
+Next.js `/api/*` routes call FastAPI from the server side. The browser communicates only with the frontend's own origin and never contacts Lightsail directly. Configure these server-side environment variables in Vercel:
 
-| Variable | Valor en producción |
+| Variable | Production value |
 | --- | --- |
 | `NUBIRA_API_URL` | `https://api.nubiraweather.date` |
 | `NUBIRA_PUBLIC_URL` | `https://nubira-weather.vercel.app` |
 
-`NUBIRA_PUBLIC_URL` debe coincidir con `FRONTEND_URL` en el backend; así se valida el origen de las solicitudes y los enlaces de cuenta apuntan a la web correcta. Si cambias el origen del frontend, actualiza también `CORS_ORIGINS` en el backend. Después de cambiar variables en Vercel, vuelve a desplegar la aplicación. Las credenciales de Neon, Amazon SES y Geoapify se configuran solo en el backend.
+`NUBIRA_PUBLIC_URL` must match `FRONTEND_URL` in the backend so request origins are validated properly and account email links point to the right web URL. If you change the frontend origin, also update `CORS_ORIGINS` in the backend. Redeploy after modifying environment variables in Vercel. Neon, Amazon SES, and Geoapify credentials are configured exclusively on the backend.
 
-## Desarrollo local
+## Local Development
 
-Requiere **Node.js 22 o superior** y el [backend](https://github.com/JorgeLR0610/Nubira-server#desarrollo-local) en marcha en el puerto `8000`. Crea o edita `.env.local` en este repositorio con:
+Requires **Node.js 22 or later** and the [backend](https://github.com/JorgeLR0610/Nubira-server#local-development) running on port `8000`. Create or edit `.env.local` in this repository with:
 
 ```dotenv
 NUBIRA_API_URL=http://127.0.0.1:8000
@@ -40,13 +40,13 @@ npm ci
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000). Usa ese mismo origen como `FRONTEND_URL` en el backend local.
+Open [http://localhost:3000](http://localhost:3000). Use that same origin as `FRONTEND_URL` in the local backend.
 
-### Mapa y direcciones
+### Map and Addresses
 
-El mapa usa teselas de OpenStreetMap. Si cambias de proveedor mediante `NEXT_PUBLIC_NUBIRA_TILE_URL`, conserva la atribución requerida y recompila. `NUBIRA_GEOAPIFY_API_KEY`, configurada en el backend, habilita las sugerencias y la dirección más cercana al pulsar en el mapa sin mover el marcador. Las coordenadas se pueden introducir manualmente aunque Geoapify no esté configurado o fallen las teselas.
+The map uses OpenStreetMap tiles. If you switch tile providers via `NEXT_PUBLIC_NUBIRA_TILE_URL`, preserve the required attribution and rebuild. `NUBIRA_GEOAPIFY_API_KEY`, configured on the backend, enables address suggestions and reverse lookup when clicking the map without moving the marker. Coordinates can still be entered manually even if Geoapify is unconfigured or tiles fail to load.
 
-## Verificación
+## Verification
 
 ```sh
 npm run lint
@@ -54,12 +54,12 @@ npm test
 npm run build
 ```
 
-Para las pruebas de navegador, inicia el frontend y la API **locales** con SQLite y `MAIL_PROVIDER=file` en el backend. Apunta Playwright a la bandeja que el backend usa como `NUBIRA_MAIL_DIR`; no uses la API ni el correo de producción:
+For browser end-to-end tests, start both the **local** frontend and API using SQLite and `MAIL_PROVIDER=file` on the backend. Point Playwright to the mailbox directory configured as `NUBIRA_MAIL_DIR` on the backend; never run E2E tests against the production API or email service:
 
 ```sh
 npx playwright install chromium
 NUBIRA_PUBLIC_URL=http://localhost:3000 \
-  NUBIRA_E2E_MAIL_DIR=/ruta/absoluta/a/Nubira-server/workspace/mail npm run test:e2e
+  NUBIRA_E2E_MAIL_DIR=/absolute/path/to/Nubira-server/workspace/mail npm run test:e2e
 ```
 
-Si ya tienes Chrome, puedes usar `NUBIRA_E2E_CHANNEL=chrome`.
+If you already have Chrome installed, you can pass `NUBIRA_E2E_CHANNEL=chrome`.
