@@ -1,5 +1,6 @@
 .git/
 .next/
+docs/
 node_modules/
 test-results/
 playwright-report/

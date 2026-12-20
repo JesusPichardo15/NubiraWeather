@@ -5,6 +5,16 @@ Frontend en Next.js para evaluar riesgos climatológicos antes de un evento al a
 - **App en producción:** [nubira-weather.vercel.app](https://nubira-weather.vercel.app)
 - **Backend:** [api.nubiraweather.date](https://api.nubiraweather.date), en AWS Lightsail detrás de Caddy · [Repositorio del backend](https://github.com/JorgeLR0610/Nubira-server)
 
+## Capturas
+
+| Explorar y seleccionar ubicación | Evaluación de riesgos climáticos |
+| :---: | :---: |
+| ![Vista principal con mapa interactivo](docs/screenshots/explore.png) | ![Resultados de evaluación climatológica](docs/screenshots/risk-evaluation.png) |
+
+| Cuenta y verificación | Mis eventos guardados |
+| :---: | :---: |
+| ![Registro e inicio de sesión](docs/screenshots/account.png) | ![Panel de eventos guardados](docs/screenshots/events.png) |
+
 ## Producción en Vercel
 
 Las rutas `/api/*` de Next.js llaman a FastAPI desde el servidor. El navegador usa el mismo origen que el frontend y no llama directamente a Lightsail. Configura estas variables del lado servidor en Vercel:
